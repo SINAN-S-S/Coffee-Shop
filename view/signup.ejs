@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Koffee • Signup</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <style>
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  :root{
+    /* ===== WHITE THEME TOKENS ===== */
+    --bg:#ffffff;
+    --panel:#ffffff;
+    --panel2:#f6f6f6;
+
+    --text:#161616;
+    --muted: rgba(0,0,0,.72);
+    --muted2: rgba(0,0,0,.55);
+
+    --line: rgba(0,0,0,.12);
+    --line2: rgba(0,0,0,.08);
+
+    --btn:#8b4a20;
+    --btn2:#6f3514;
+    --chip: rgba(139,74,32,.12);
+
+    --shadow: 0 18px 45px rgba(0,0,0,.12);
+    --soft: 0 12px 26px rgba(0,0,0,.10);
+
+    --serif: "Playfair Display", serif;
+    --sans: "Inter", system-ui, Arial;
+    --r: 16px;
+  }
+
+  body{
+    font-family: var(--sans);
+    color: var(--text);
+    background:
+      radial-gradient(1200px 800px at 15% 10%, rgba(139,74,32,.10), transparent 55%),
+      radial-gradient(900px 700px at 80% 30%, rgba(0,0,0,.03), transparent 55%),
+      var(--bg);
+    min-height:100vh;
+  }
+
+  /* ===== NAV ===== */
+  .nav{
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: 76px;
+    display:flex;
+    align-items:center;
+    z-index: 100;
+    background: rgba(255,255,255,.88);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+
+/* ===== File Upload (Profile Image) ===== */
+.fileField{
+  position: relative;
+  padding: 10px 12px;
+}
+
+.fileField input[type="file"]{
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* Make the choose file button match theme */
+.fileField input[type="file"]::-webkit-file-upload-button{
+  border: none;
+  background: var(--btn);
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-right: 12px;
+  transition: .2s;
+}
+
+.fileField input[type="file"]::-webkit-file-upload-button:hover{
+  background: var(--btn2);
+  transform: translateY(-1px);
+}
+
+/* Firefox button */
+.fileField input[type="file"]::file-selector-button{
+  border: none;
+  background: var(--btn);
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-right: 12px;
+  transition: .2s;
+}
+
+.fileField input[type="file"]::file-selector-button:hover{
+  background: var(--btn2);
+  transform: translateY(-1px);
+}
+
+/* Small helper text (optional) */
+.fileHint{
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--muted2);
+}
+
+/* ===== Responsive tweaks ===== */
+@media (max-width: 480px){
+  .fileField{
+    padding: 10px;
+  }
+
+  .fileField input[type="file"]::-webkit-file-upload-button{
+    padding: 9px 12px;
+    border-radius: 10px;
+    margin-right: 10px;
+  }
+
+  .fileField input[type="file"]::file-selector-button{
+    padding: 9px 12px;
+    border-radius: 10px;
+    margin-right: 10px;
+  }
+}
+
+
+  .wrap{ width:min(1200px, 92%); margin:0 auto; }
+  .nav .wrap{ display:flex; align-items:center; justify-content:space-between; gap:18px; }
+
+  .brand{
+    display:flex; align-items:center; gap:10px;
+    font-family: var(--serif); font-weight:800; letter-spacing:.4px; font-size: 26px;
+    text-decoration:none; color: var(--text);
+  }
+  .brand .logo{
+    width:36px; height:36px; border-radius:50%;
+    border: 1px solid var(--line);
+    display:grid; place-items:center;
+    background:#fff;
+  }
+  .brand .logo i{ color: var(--text); opacity:.9; }
+
+  /* Top right line (Already have an account?) */
+  .nav .wrap > div{
+    color: var(--muted) !important;
+  }
+  .nav .wrap > div a{
+    color: var(--text) !important;
+    border-bottom-color: rgba(0,0,0,.20) !important;
+  }
+  .nav .wrap > div a:hover{
+    border-bottom-color: rgba(0,0,0,.45) !important;
+  }
+
+  /* ===== PAGE ===== */
+  .page{
+    padding-top: 76px;
+    min-height: 100vh;
+    display:grid;
+    place-items:center;
+    padding-bottom: 50px;
+  }
+
+  /* ===== AUTH GRID ===== */
+  .auth{
+    width: min(980px, 100%);
+    display:grid;
+    grid-template-columns: .95fr 1.05fr;
+    gap: 18px;
+    align-items: stretch;
+  }
+
+  .panel{
+    border-radius: var(--r);
+    border: 1px solid rgba(0,0,0,.08);
+    background: #fff;
+    box-shadow: var(--shadow);
+    overflow:hidden;
+  }
+
+  /* RIGHT IMAGE SIDE (keep image, add white-friendly overlay) */
+  .heroSide{
+    padding: 26px;
+    background:
+      linear-gradient(0deg, rgba(255,255,255,.15), rgba(0,0,0,.50)),
+      url("https://images.unsplash.com/photo-1512568400610-62da28bc8a13?auto=format&fit=crop&w=1200&q=80")
+      center/cover no-repeat;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+    gap:10px;
+    min-height: 460px;
+  }
+
+  .kicker{
+    display:inline-flex; align-items:center; gap:8px;
+    padding: 7px 12px; border-radius: 999px;
+
+    /* default: works on form side (light) */
+    border: 1px solid rgba(0,0,0,.10);
+    background: rgba(0,0,0,.03);
+    color: rgba(0,0,0,.70);
+
+    font-size: 12px; letter-spacing:.3px;
+    width: fit-content;
+    backdrop-filter: blur(8px);
+  }
+
+  /* kicker inside image panel (force white text for visibility) */
+  .heroSide .kicker{
+    border: 1px solid rgba(255,255,255,.22);
+    background: rgba(255,255,255,.18);
+    color: rgba(255,255,255,.92);
+  }
+
+  .heroSide h2{
+    font-family: var(--serif);
+    font-size: clamp(26px, 3vw, 36px);
+    font-weight: 800;
+    line-height: 1.1;
+    color:#fff;
+    text-shadow: 0 10px 30px rgba(0,0,0,.35);
+  }
+  .heroSide p{
+    color: rgba(255,255,255,.85);
+    font-size: 14px;
+    line-height: 1.7;
+    max-width: 420px;
+    text-shadow: 0 10px 30px rgba(0,0,0,.25);
+  }
+
+  /* ===== FORM SIDE ===== */
+  .formSide{ padding: 26px; }
+
+  .title{
+    font-family: var(--serif);
+    font-weight: 800;
+    font-size: 34px;
+    line-height: 1.1;
+    margin-top: 10px;
+    color:#111;
+  }
+  .sub{
+    color: var(--muted2);
+    margin-top: 10px;
+    line-height: 1.7;
+    font-size: 14px;
+  }
+
+  form{ margin-top: 18px; display:grid; gap: 12px; }
+  label{ font-size: 13px; color: rgba(0,0,0,.75); }
+
+  .field{
+    border: 1px solid rgba(0,0,0,.12);
+    background: rgba(0,0,0,.03);
+    border-radius: 12px;
+    padding: 12px 12px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    transition: .2s;
+  }
+  .field:focus-within{
+    border-color: rgba(139,74,32,.45);
+    box-shadow: 0 0 0 4px rgba(139,74,32,.12);
+    background:#fff;
+  }
+  .field i{ color: rgba(0,0,0,.45); }
+
+  .field input{
+    width:100%;
+    border:none;
+    outline:none;
+    background: transparent;
+    color: var(--text);
+    font-size: 14px;
+  }
+
+  .grid2{ display:grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+  .btn{
+    border:none;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: var(--btn);
+    color: #fff;
+    cursor:pointer;
+    font-weight: 700;
+    letter-spacing:.2px;
+    box-shadow: 0 14px 30px rgba(0,0,0,.14);
+    transition:.2s;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    margin-top: 6px;
+  }
+  .btn:hover{ background: var(--btn2); transform: translateY(-1px); }
+
+  .hint{
+    margin-top: 12px;
+    color: var(--muted2);
+    font-size: 13px;
+    line-height:1.6;
+  }
+  .hint a{
+    color: rgba(0,0,0,.85);
+    text-decoration:none;
+    border-bottom: 1px solid rgba(0,0,0,.20);
+  }
+  .hint a:hover{ color:#000; border-color: rgba(0,0,0,.45); }
+
+  /* Terms checkbox line: keep your inline styles but ensure readability */
+  form label[style*="display:flex"] a{
+    color: rgba(0,0,0,.85) !important;
+    border-bottom-color: rgba(0,0,0,.20) !important;
+  }
+  form label[style*="display:flex"] a:hover{
+    border-bottom-color: rgba(0,0,0,.45) !important;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 980px){
+    .auth{ grid-template-columns: 1fr; }
+    .heroSide{ min-height: 260px; order: -1; }
+    .grid2{ grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+
+<body>
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="/">
+        <div class="logo"><i class="fa-solid fa-leaf"></i></div>
+        <span>Coffee</span>
+      </a>
+      <div style="color: var(--muted); font-size:14px;">Already have an account? <a href="/login" style="color:#fff; text-decoration:none; border-bottom:1px solid rgba(255,255,255,.2)">Login</a></div>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="wrap">
+      <section class="auth">
+        <div class="panel formSide">
+          <span class="kicker"><i class="fa-regular fa-pen-to-square"></i> Create Account</span>
+          <div class="title">Signup</div>
+          <div class="sub">Join Koffee and start ordering your favorites.</div>
+
+          <form action="/Postsignup" method="POST" enctype="multipart/form-data">
+            <div class="grid2">
+              <div>
+                <label>First Name</label>
+                <div class="field"><i class="fa-regular fa-user"></i><input type="text" required placeholder="ALOK" name="FirstName"/></div>
+              </div>
+              <div>
+                <label>Last Name</label>
+                <div class="field"><i class="fa-regular fa-user"></i><input type="text" required placeholder="K" name="LastName"/></div>
+              </div>
+            </div>
+
+            <div>
+              <label>Email</label>
+              <div class="field"><i class="fa-regular fa-envelope"></i><input type="email" required placeholder="you@example.com" name="EmailAddress"/></div>
+            </div>
+
+            <div class="grid2">
+              <div>
+                <label>Password</label>
+                <div class="field"><i class="fa-solid fa-lock"></i><input type="Password" required placeholder="••••••••" name="Password"/></div>
+              </div>
+              <div>
+                <label>Confirm</label>
+                <div class="field"><i class="fa-solid fa-shield-halved"></i><input type="password" required placeholder="••••••••" name="cPassword"/></div>
+              </div>
+            </div>
+
+<div>
+  <label>Profile Image</label>
+  <div class="field fileField">
+    <i class="fa-regular fa-image"></i>
+    <input type="file" name="image" accept="image/*" required />
+  </div>
+  <div class="fileHint">JPG / PNG • Max 2MB</div>
+</div>
+
+            <label style="display:flex; align-items:flex-start; gap:10px; color: var(--muted2); font-size:13px; line-height:1.55; margin-top: 4px;">
+              <input type="checkbox" required style="margin-top:3px; accent-color: var(--btn);"/>
+              I agree to the <a href="#" style="color:#fff; text-decoration:none; border-bottom:1px solid rgba(255,255,255,.2)">Terms</a> and <a href="#" style="color:#fff; text-decoration:none; border-bottom:1px solid rgba(255,255,255,.2)">Privacy Policy</a>.
+            </label>
+
+            <button class="btn" type="submit"><i class="fa-solid fa-user-plus"></i> Create Account</button>
+            <div class="hint">After signup, you can login and start ordering. ✨</div>
+          </form>
+        </div>
+
+        <div class="panel heroSide">
+          <span class="kicker"><i class="fa-solid fa-star"></i> Member Benefits</span>
+          <h2>Get offers, track orders,<br/>and save favorites.</h2>
+          <p>Fresh deals, faster checkout, and a personalized coffee experience — all in the same theme.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

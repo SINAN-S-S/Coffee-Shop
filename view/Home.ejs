@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coffee</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+<style>
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  :root{
+    /* ===== WHITE THEME TOKENS ===== */
+    --bg:#ffffff;
+    --panel:#ffffff;
+    --panel2:#f6f6f6;
+
+    --text:#161616;
+    --muted: rgba(0,0,0,.72);
+    --muted2: rgba(0,0,0,.55);
+
+    --line: rgba(0,0,0,.12);
+    --line2: rgba(0,0,0,.08);
+
+    --btn:#8b4a20;
+    --btn2:#6f3514;
+    --chip: rgba(139,74,32,.14);
+
+    --shadow: 0 18px 45px rgba(0,0,0,.12);
+    --soft: 0 12px 26px rgba(0,0,0,.10);
+
+    --serif: "Playfair Display", serif;
+    --sans: "Inter", system-ui, Arial;
+    --r: 16px;
+  }
+
+  body{
+    font-family: var(--sans);
+    color: var(--text);
+    background: var(--bg);
+    overflow-x: hidden;
+  }
+
+  /* ====== NAV ====== */
+  .nav{
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: 76px;
+    display:flex;
+    align-items:center;
+    z-index: 100;
+    background: rgba(255,255,255,.88);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav .wrap{
+    width:min(1200px, 92%);
+    margin:0 auto;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:18px;
+  }
+
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family: var(--serif);
+    font-weight:800;
+    letter-spacing:.4px;
+    font-size: 26px;
+    color: var(--text);
+  }
+
+  .brand .logo{
+    width:36px; height:36px;
+    border-radius:50%;
+    border: 1px solid var(--line);
+    display:grid; place-items:center;
+    background: #fff;
+  }
+
+  .brand .logo i{ font-size:16px; opacity:.9; color: var(--text); }
+
+  .navlinks{
+    display:flex;
+    gap:28px;
+    align-items:center;
+  }
+
+  .navlinks a{
+    color: var(--muted);
+    text-decoration:none;
+    font-size: 14.5px;
+    letter-spacing:.2px;
+    transition:.2s;
+    position:relative;
+    padding: 6px 0;
+  }
+  .navlinks a:hover{ color: var(--text); }
+
+  .navlinks a.active::after{
+    content:"";
+    position:absolute;
+    left:0; right:0; bottom:-10px;
+    height:2px;
+    background: rgba(0,0,0,.45);
+    border-radius: 99px;
+  }
+
+  .navright{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    color: var(--muted);
+  }
+
+  .search{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 8px 12px;
+    min-width: 260px;
+    background: rgba(255,255,255,.75);
+  }
+  .search input{
+    width:100%;
+    border:none;
+    outline:none;
+    background: transparent;
+    color: var(--text);
+    font-size: 13px;
+  }
+
+  .iconbtn{
+    width:40px; height:40px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: rgba(255,255,255,.75);
+    color: var(--muted);
+    display:grid; place-items:center;
+    cursor:pointer;
+    transition:.2s;
+  }
+  .iconbtn:hover{
+    color: var(--text);
+    border-color: rgba(0,0,0,.20);
+    transform: translateY(-1px);
+  }
+  .iconbtn a{ color: inherit; text-decoration:none; }
+
+  /* ====== HERO ====== */
+  .hero{
+    min-height: 100vh;
+    padding-top: 76px;
+    display:flex;
+    align-items:stretch;
+    background:
+      linear-gradient(90deg, rgba(255,255,255,.92) 0%, rgba(255,255,255,.70) 45%, rgba(255,255,255,.50) 100%),
+      url("https://images.pexels.com/photos/4301544/pexels-photo-4301544.jpeg") center/cover no-repeat;
+  }
+
+  .hero .wrap{
+    width:min(1200px, 92%);
+    margin:0 auto;
+    display:grid;
+    grid-template-columns: 1.05fr .95fr;
+    gap: 40px;
+    align-items:center;
+    padding: 56px 0;
+  }
+
+  .hero h1{
+    font-family: var(--serif);
+    font-weight: 800;
+    font-size: clamp(40px, 5vw, 64px);
+    line-height: 1.05;
+    letter-spacing:.2px;
+    color: #111;
+    text-shadow: none;
+  }
+
+  .hero p{
+    margin-top: 18px;
+    color: rgba(0,0,0,.70);
+    max-width: 560px;
+    line-height: 1.7;
+    font-size: 14.5px;
+  }
+
+  .cta{ margin-top: 28px; }
+
+  .btn{
+    border:none;
+    padding: 12px 22px;
+    border-radius: 12px;
+    background: var(--btn);
+    color: #fff;
+    cursor:pointer;
+    font-weight: 700;
+    letter-spacing:.2px;
+    box-shadow: 0 14px 30px rgba(0,0,0,.14);
+    transition:.2s;
+  }
+  .btn:hover{ background: var(--btn2); transform: translateY(-1px); }
+  .hero .right{ min-height: 420px; }
+
+  /* ====== SECTION COMMON ====== */
+  .section{
+    padding: 90px 0;
+    border-top: 1px solid var(--line2);
+    background:
+      radial-gradient(1200px 800px at 15% 10%, rgba(139,74,32,.10), transparent 55%),
+      radial-gradient(900px 700px at 80% 30%, rgba(0,0,0,.04), transparent 55%),
+      #fff;
+  }
+  .section.alt{
+    background:
+      radial-gradient(1000px 700px at 75% 20%, rgba(139,74,32,.10), transparent 58%),
+      radial-gradient(800px 600px at 15% 50%, rgba(0,0,0,.03), transparent 60%),
+      #fafafa;
+  }
+
+  .wrap{
+    width:min(1200px, 92%);
+    margin:0 auto;
+  }
+
+  .section-head{
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    gap:16px;
+    margin-bottom: 26px;
+  }
+
+  .kicker{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line2);
+    background: rgba(255,255,255,.85);
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing:.3px;
+  }
+
+  .title{
+    font-family: var(--serif);
+    font-size: clamp(34px, 4vw, 54px);
+    font-weight: 800;
+    margin-top: 10px;
+    color: #111;
+  }
+
+  .sub{
+    color: var(--muted2);
+    max-width: 620px;
+    line-height: 1.7;
+    font-size: 14.5px;
+    margin-top: 10px;
+  }
+
+  .link{
+    color: rgba(0,0,0,.70);
+    text-decoration:none;
+    font-size: 14px;
+    border-bottom: 1px solid rgba(0,0,0,.18);
+    padding-bottom: 2px;
+    transition:.2s;
+    white-space: nowrap;
+  }
+  .link:hover{
+    color: #000;
+    border-color: rgba(0,0,0,.45);
+  }
+
+  /* ====== CARDS ====== */
+  .grid{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+
+  .card{
+    border-radius: var(--r);
+    border: 1px solid var(--line2);
+    background: #fff;
+    box-shadow: var(--soft);
+    overflow:hidden;
+    transition: .22s ease;
+  }
+  .card:hover{
+    transform: translateY(-4px);
+    border-color: rgba(0,0,0,.14);
+  }
+
+  .thumb{
+    height: 190px;
+    background: #eee center/cover no-repeat;
+    position:relative;
+  }
+  .thumb::after{
+    content:"";
+    position:absolute; inset:0;
+    background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(0,0,0,.25));
+  }
+
+  .chip{
+    position:absolute;
+    top: 14px; left: 14px;
+    z-index: 2;
+    padding: 6px 10px;
+    font-size: 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(0,0,0,.10);
+    background: rgba(255,255,255,.85);
+    color: rgba(0,0,0,.80);
+    backdrop-filter: blur(8px);
+  }
+
+  .card-body{ padding: 16px; }
+
+  .card h3{
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 8px;
+    color: #111;
+  }
+
+  .card p{
+    color: var(--muted2);
+    line-height: 1.65;
+    font-size: 13.8px;
+  }
+
+  .meta{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    color: rgba(0,0,0,.65);
+    font-size: 13px;
+    margin-top: 12px;
+  }
+
+  .price{
+    font-weight: 800;
+    color: rgba(0,0,0,.88);
+  }
+
+  .row-actions{
+    display:flex;
+    gap:10px;
+    margin-top: 14px;
+  }
+
+  .btn-sm{
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(0,0,0,.12);
+    background: rgba(255,255,255,.85);
+    color: rgba(0,0,0,.82);
+    cursor:pointer;
+    transition:.2s;
+    font-weight: 700;
+    font-size: 13px;
+  }
+  .btn-sm:hover{
+    border-color: rgba(0,0,0,.20);
+    transform: translateY(-1px);
+    color:#000;
+  }
+
+  .btn-sm.primary{
+    border: none;
+    background: var(--btn);
+    color:#fff;
+  }
+  .btn-sm.primary:hover{ background: var(--btn2); }
+
+  /* ====== ABOUT ====== */
+  .about-wrap{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 46px;
+    align-items:center;
+  }
+
+  .about-card{
+    position:relative;
+    border-radius: var(--r);
+    overflow:hidden;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(0,0,0,.10);
+    background:
+      linear-gradient(0deg, rgba(255,255,255,.10), rgba(0,0,0,.30)),
+      url("https://images.unsplash.com/photo-1512568400610-62da28bc8a13?auto=format&fit=crop&w=1200&q=80")
+      center/cover no-repeat;
+    min-height: 360px;
+  }
+  .about-card::after{
+    content:"koffee koffee koffee";
+    position:absolute;
+    inset:auto auto 22px 22px;
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 6px;
+    color: rgba(255,255,255,.55);
+    text-transform: uppercase;
+    text-shadow: 0 10px 30px rgba(0,0,0,.35);
+  }
+
+  /* ====== FOOTER ====== */
+  .kfooter{ margin-top: 0; background: var(--panel2); border-top: 1px solid var(--line2); }
+
+  .kfooter-news{
+    background: #caa98a;
+    color: #20140e;
+    border-bottom: 1px solid rgba(0,0,0,.12);
+  }
+
+  .kfooter-news-grid{
+    width: min(1200px, 92%);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.1fr 1.4fr;
+    gap: 28px;
+    padding: 26px 0;
+  }
+
+  .kfooter-news-left h3{
+    font-family: var(--serif);
+    font-size: clamp(22px, 2.2vw, 34px);
+    line-height: 1.15;
+    font-weight: 800;
+  }
+
+  .kfooter-news-right p{
+    margin-bottom: 12px;
+    font-size: 13.5px;
+    opacity: .85;
+    max-width: 520px;
+  }
+
+  .kfooter-form{ display: flex; align-items: center; gap: 10px; max-width: 520px; }
+  .kfooter-form input{
+    flex: 1;
+    height: 44px;
+    border-radius: 10px;
+    border: 1px solid rgba(0,0,0,.18);
+    background: rgba(255,255,255,.75);
+    outline: none;
+    padding: 0 12px;
+    font-size: 13px;
+    color: #1a120d;
+  }
+  .kfooter-form input::placeholder{ color: rgba(26,18,13,.6); }
+  .kfooter-form button{
+    width: 52px;
+    height: 44px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background: #14100d;
+    color: #fff;
+    transition: .2s;
+  }
+  .kfooter-form button:hover{ transform: translateY(-1px); opacity: .92; }
+
+  .kfooter-main{
+    background: #f6f6f6;
+  }
+
+  .kfooter-grid{
+    width: min(1200px, 92%);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 18px;
+    padding: 34px 0;
+  }
+
+  .kfooter-box{
+    border: 1px solid var(--line2);
+    background: #fff;
+    border-radius: var(--r);
+    padding: 18px;
+    box-shadow: var(--soft);
+  }
+
+  .kfooter-logoCard{
+    border: 1px solid rgba(0,0,0,.10);
+    background: #fff;
+    border-radius: 14px;
+    padding: 22px 18px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 14px;
+  }
+
+  .kfooter-logoText{
+    font-family: var(--serif);
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: .6px;
+    color:#111;
+  }
+
+  .kfooter-desc{
+    color: rgba(0,0,0,.68);
+    font-size: 13.8px;
+    line-height: 1.65;
+  }
+
+  .kfooter-title{
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    color:#111;
+  }
+
+  .kfooter-contact{
+    display: grid;
+    gap: 10px;
+    color: rgba(0,0,0,.70);
+    font-size: 13.8px;
+  }
+  .kfooter-contact span{
+    color: #111;
+    font-weight: 800;
+  }
+
+  .kfooter-address{
+    margin-top: 16px;
+    color: rgba(0,0,0,.55);
+    font-size: 13.4px;
+    line-height: 1.6;
+  }
+  
+
+ .kfooter-media{
+  position: relative;
+  height: 140px;
+  border-radius: 14px;
+  border: 1px solid rgba(0,0,0,.12);
+  overflow: hidden;
+}
+
+
+.kfooter-media video{
+  position:absolute;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  top:0;
+  left:0;
+}
+
+
+  .kfooter-play{ position: absolute; inset: 0; display: grid; place-items: center; }
+  .kfooter-play i{
+    width: 52px;
+    height: 52px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    background: rgba(255,255,255,.80);
+    border: 1px solid rgba(0,0,0,.14);
+    color: #14100d;
+    transition: .2s;
+  }
+  .kfooter-media:hover .kfooter-play i{ transform: translateY(-2px); border-color: rgba(0,0,0,.22); }
+
+  .kfooter-social{
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .kfooter-social a{
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    text-decoration: none;
+    color: rgba(0,0,0,.78);
+    background: rgba(255,255,255,.95);
+    border: 1px solid rgba(0,0,0,.12);
+    transition: .2s;
+  }
+  .kfooter-social a:hover{
+    transform: translateY(-2px);
+    border-color: rgba(0,0,0,.22);
+    background: rgba(139,74,32,.12);
+  }
+
+  .kfooter-bottom{
+    border-top: 1px solid var(--line2);
+    padding: 14px 0;
+    color: rgba(0,0,0,.55);
+    font-size: 12.8px;
+    text-align: center;
+    background:#f6f6f6;
+  }
+
+  /* ====== RESPONSIVE ====== */
+  @media (max-width: 980px){
+    .navlinks{ display:none; }
+    .search{ display:none; }
+
+    .hero .wrap{ grid-template-columns: 1fr; }
+    .hero .right{ display:none; }
+
+    .about-wrap{ grid-template-columns: 1fr; }
+
+    .grid{ grid-template-columns: 1fr; }
+    .thumb{ height: 220px; }
+    .section-head{ flex-direction:column; align-items:flex-start; }
+
+    .kfooter-news-grid{ grid-template-columns: 1fr; gap: 12px; }
+    .kfooter-grid{ grid-template-columns: 1fr; }
+  }
+
+  /* Make cards responsive in mid screens */
+  @media (max-width: 1100px) and (min-width: 981px){
+    .grid{ grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+
+<body>
+  <!-- NAV -->
+  <header class="nav">
+    <div class="wrap">
+      <div class="brand">
+        <div class="logo"><i class="fa-solid fa-leaf"></i></div>
+        <span>Coffee</span>
+      </div>
+
+      <nav class="navlinks">
+        <a class="active" href="#home">Home</a>
+        <a href="#shop">Shop</a>
+        <a href="#menu">Menu</a>
+        <a href="#blog">Blog</a>
+        <a href="#about">About Us</a>
+      </nav>
+
+      <div class="navright">
+        <div class="search">
+          <span style="opacity:.75">Search</span>
+          <input placeholder="" />
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </div>
+        <button class="iconbtn" title="Cart"><a href="/cart"><i class="fa-solid fa-cart-shopping"></i></a></button>
+        <button class="iconbtn" title="Account"><a href="/login"><i class="fa-regular fa-user"></i></a></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="wrap">
+      <div class="left">
+        <h1>Enjoy your happy moment<br/>with Coffee</h1>
+        <p>
+          Quisque ut morbi platea dignissim elementum ipsum. Ultricies at hac orci, nulla sit.
+          Ut lectus nunc accumsan egestas non. Ultricies nec mauris sit eget volutpat at vitae sem.
+        </p>
+        <div class="cta">
+          <button class="btn">Order Now</button>
+        </div>
+      </div>
+      <div class="right"></div>
+    </div>
+  </section>
+
+  <!-- SHOP -->
+  <section class="section" id="shop">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="kicker"><i class="fa-solid fa-bag-shopping"></i> Shop</span>
+          <div class="title">Popular Coffee</div>
+          <div class="sub">Handpicked best sellers — fresh beans, roasted aroma, and premium blends.</div>
+        </div>
+        <a class="link" href="#">View all products</a>
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1459755486867-b55449bb39ff?auto=format&fit=crop&w=1400&q=80')">
+            <span class="chip">Best Seller</span>
+          </div>
+          <div class="card-body">
+            <h3>Classic Espresso</h3>
+            <p>Strong, rich, and bold. Perfect for espresso lovers who want a deep roast taste.</p>
+            <div class="meta">
+              <span><i class="fa-solid fa-star"></i> 4.8 • 1k+</span>
+              <span class="price">₹199</span>
+            </div>
+            <div class="row-actions">
+              <button class="btn-sm primary"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button>
+              <button class="btn-sm">Details</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=1400&q=80')">
+            <span class="chip">New</span>
+          </div>
+          <div class="card-body">
+            <h3>Caramel Latte</h3>
+            <p>Creamy and smooth with caramel sweetness — made for a cozy coffee break.</p>
+            <div class="meta">
+              <span><i class="fa-solid fa-mug-hot"></i> 250ml</span>
+              <span class="price">₹149</span>
+            </div>
+            <div class="row-actions">
+              <button class="btn-sm primary"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button>
+              <button class="btn-sm">Details</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=1400&q=80')">
+            <span class="chip">Premium</span>
+          </div>
+          <div class="card-body">
+            <h3>Arabica Beans</h3>
+            <p>Fresh roasted beans with sweet aroma. Great for home brewing and drip coffee.</p>
+            <div class="meta">
+              <span><i class="fa-solid fa-seedling"></i> 500g</span>
+              <span class="price">₹499</span>
+            </div>
+            <div class="row-actions">
+              <button class="btn-sm primary"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button>
+              <button class="btn-sm">Details</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section class="section alt" id="menu">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="kicker"><i class="fa-solid fa-utensils"></i> Menu</span>
+          <div class="title">Today’s Special</div>
+          <div class="sub">Quick picks from our menu — coffee, desserts, and combos.</div>
+        </div>
+        <a class="link" href="#">Explore menu</a>
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1481391319762-47dff72954d9?auto=format&fit=crop&w=1400&q=80')">
+            <span class="chip">Combo</span>
+          </div>
+          <div class="card-body">
+            <h3>Cappuccino + Cookie</h3>
+            <p>Foamy cappuccino paired with a crunchy chocolate cookie for the perfect snack.</p>
+            <div class="meta">
+              <span><i class="fa-regular fa-clock"></i> 10 mins</span>
+              <span class="price">₹179</span>
+            </div>
+            <div class="row-actions">
+              <button class="btn-sm primary">Order</button>
+              <button class="btn-sm">Customize</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?auto=format&fit=crop&w=1400&q=80')">
+            <span class="chip">Hot</span>
+          </div>
+          <div class="card-body">
+            <h3>Mocha Delight</h3>
+            <p>Chocolate + coffee blend with creamy finish. A sweet choice for mocha fans.</p>
+            <div class="meta">
+              <span><i class="fa-solid fa-fire"></i> Hot</span>
+              <span class="price">₹159</span>
+            </div>
+            <div class="row-actions">
+              <button class="btn-sm primary">Order</button>
+              <button class="btn-sm">Customize</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1400&q=80')">
+            <span class="chip">Iced</span>
+          </div>
+          <div class="card-body">
+            <h3>Iced Americano</h3>
+            <p>Refreshing and clean taste. A strong coffee with ice — simple and powerful.</p>
+            <div class="meta">
+              <span><i class="fa-solid fa-snowflake"></i> Cold</span>
+              <span class="price">₹129</span>
+            </div>
+            <div class="row-actions">
+              <button class="btn-sm primary">Order</button>
+              <button class="btn-sm">Customize</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOG -->
+  <section class="section" id="blog">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="kicker"><i class="fa-regular fa-newspaper"></i> Blog</span>
+          <div class="title">Latest Articles</div>
+          <div class="sub">Coffee tips, brewing guides, and stories from our café.</div>
+        </div>
+        <a class="link" href="#">Read all posts</a>
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=1400&q=80')">
+            <span class="chip">Guide</span>
+          </div>
+          <div class="card-body">
+            <h3>How to Brew Perfect Coffee</h3>
+            <p>Simple steps to make café-style coffee at home — grind size, water temp, and timing.</p>
+            <div class="meta">
+              <span><i class="fa-regular fa-calendar"></i> Mar 2026</span>
+              <span><i class="fa-regular fa-eye"></i> 4.2k</span>
+            </div>
+            <div class="row-actions">
+              <button class="btn-sm primary">Read More</button>
+              <button class="btn-sm">Share</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=1400&q=80')">
+            <span class="chip">Beans</span>
+          </div>
+          <div class="card-body">
+            <h3>Arabica vs Robusta</h3>
+            <p>Know the difference between the two popular beans — taste, caffeine, and best uses.</p>
+            <div class="meta">
+              <span><i class="fa-regular fa-calendar"></i> Feb 2026</span>
+              <span><i class="fa-regular fa-eye"></i> 2.8k</span>
+            </div>
+            <div class="row-actions">
+              <button class="btn-sm primary">Read More</button>
+              <button class="btn-sm">Share</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1512568400610-62da28bc8a13?auto=format&fit=crop&w=1400&q=80')">
+            <span class="chip">Cafe</span>
+          </div>
+          <div class="card-body">
+            <h3>Behind the Barista</h3>
+            <p>A quick look into barista techniques — milk foam art, espresso pull, and serving style.</p>
+            <div class="meta">
+              <span><i class="fa-regular fa-calendar"></i> Jan 2026</span>
+              <span><i class="fa-regular fa-eye"></i> 3.1k</span>
+            </div>
+            <div class="row-actions">
+              <button class="btn-sm primary">Read More</button>
+              <button class="btn-sm">Share</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section alt" id="about">
+    <div class="wrap">
+      <div class="about-wrap">
+        <div class="about-card" aria-label="Coffee image"></div>
+        <div>
+          <span class="kicker"><i class="fa-solid fa-circle-info"></i> About</span>
+          <div class="title">About Us</div>
+          <div class="sub">
+            Proin pretium sed dolor dolor. Mi, interdum ullamcorper egestas quam. Eras odio ipsum nibh.
+            Vel bibendum eget netus odio. Vestibulum donec mi, nibh donec diam eu feugiat sit.
+            Mauris nunc ipsum egestas ultricies urna. Lobortis pellentesque fringilla proin.
+          </div>
+          <div style="margin-top:18px;">
+            <a href="/"><button class="btn">Know More</button></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- FOOTER (Newsletter + 3 columns) -->
+<footer class="kfooter" id="footer">
+  <!-- Newsletter strip -->
+  <div class="kfooter-news">
+    <div class="wrap kfooter-news-grid">
+      <div class="kfooter-news-left">
+        <h3>Stay Up To Date On<br>All News And Offers.</h3>
+      </div>
+
+      <div class="kfooter-news-right">
+        <p>Be the first to know about new collections, special events, and what’s going on at Coffee.</p>
+
+        <form class="kfooter-form" onsubmit="event.preventDefault(); alert('Subscribed (demo) ✅');">
+          <input type="email" required placeholder="Enter Your Email Address" />
+          <button type="submit" aria-label="Subscribe">
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main footer -->
+  <div class="kfooter-main">
+    <div class="wrap kfooter-grid">
+      <!-- Brand / about -->
+      <div class="kfooter-box">
+        <div class="kfooter-logoCard">
+          <div class="kfooter-logoText">Coffee</div>
+        </div>
+        <p class="kfooter-desc">
+          Enjoy better and better quality coffee with coffee.
+        </p>
+      </div>
+
+      <!-- Contact -->
+      <div class="kfooter-box">
+        <h4 class="kfooter-title">Contact Us</h4>
+
+        <div class="kfooter-contact">
+          <div><span>Email:</span> Coffee@gmail.com</div>
+          <div><span>Call Us:</span> (+91) 85620 - 57420</div>
+          <div><span>Text Us:</span> (+91) 85620 - 57420</div>
+        </div>
+
+        <div class="kfooter-address">
+          39 Brooklyn Street<br />
+          Covington, VA 244426
+        </div>
+      </div>
+
+      <!-- Follow -->
+      <div class="kfooter-box">
+        <div class="kfooter-media">
+
+     <video autoplay muted loop width="100%">
+      <source src="/video/coffee.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+          <!-- <div class="kfooter-play" title="Play">
+            <i class="fa-solid fa-play"></i>
+          </div> -->
+        </div>
+
+        <h4 class="kfooter-title" style="margin-top:14px;">Follow Us</h4>
+        <div class="kfooter-social">
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom copyright -->
+    <div class="kfooter-bottom">
+      <div class="wrap">
+        Copyright: © 2026 Coffee
+      </div>
+    </div>
+  </div>
+</footer>
+
+  <script>
+    // smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener("click", (e)=>{
+        const id = a.getAttribute("href");
+        const el = document.querySelector(id);
+        if(!el) return;
+        e.preventDefault();
+        window.scrollTo({ top: el.offsetTop - 70, behavior: "smooth" });
+      });
+    });
+
+    // active link highlight on scroll
+    const links = [...document.querySelectorAll(".navlinks a")];
+    const sections = links.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+
+    window.addEventListener("scroll", () => {
+      const y = window.scrollY + 90;
+      let idx = 0;
+      sections.forEach((sec, i) => {
+        if (sec.offsetTop <= y) idx = i;
+      });
+      links.forEach(l => l.classList.remove("active"));
+      if (links[idx]) links[idx].classList.add("active");
+    });
+  </script>
+</body>
+</html>

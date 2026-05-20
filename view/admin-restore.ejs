@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coffee • Admin • Restore</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box
+    }
+
+    :root {
+      --text: #141414;
+      --muted: rgba(0, 0, 0, .72);
+      --muted2: rgba(0, 0, 0, .55);
+      --line: rgba(0, 0, 0, .12);
+      --line2: rgba(0, 0, 0, .08);
+      --primary: #8b4a20;
+      --primary2: #6f3514;
+      --soft: 0 12px 26px rgba(0, 0, 0, .10);
+      --serif: "Playfair Display", serif;
+      --sans: "Inter", system-ui, Arial;
+      --r: 16px;
+    }
+
+    body {
+      font-family: var(--sans);
+      color: var(--text);
+      background:
+        radial-gradient(1200px 800px at 15% 10%, rgba(139, 74, 32, .10), transparent 55%),
+        radial-gradient(900px 700px at 80% 30%, rgba(0, 0, 0, .03), transparent 55%),
+        #fff;
+      min-height: 100vh;
+    }
+
+    .wrap {
+      width: min(1200px, 92%);
+      margin: 0 auto;
+    }
+
+    .admin-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, .90);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .admin-nav .wrap {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .admin-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--serif);
+      font-weight: 900;
+      font-size: 24px;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .admin-brand .logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      background: #fff;
+    }
+
+    .admin-links {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .admin-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 14px;
+      padding: 6px 0;
+      transition: .2s;
+      position: relative;
+    }
+
+    .admin-links a:hover {
+      color: #000;
+    }
+
+    .admin-links a.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -10px;
+      height: 2px;
+      border-radius: 99px;
+      background: rgba(0, 0, 0, .35);
+    }
+
+    .admin-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .iconbtn {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, .75);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: .2s;
+      color: rgba(0, 0, 0, .70);
+    }
+
+    .iconbtn:hover {
+      transform: translateY(-1px);
+      color: #000;
+      border-color: rgba(0, 0, 0, .20);
+    }
+
+    .hamburger {
+      display: none;
+    }
+
+    .drawer {
+      display: none;
+      border-top: 1px solid var(--line2);
+      background: rgba(255, 255, 255, .92);
+    }
+
+    .drawer.open {
+      display: block;
+    }
+
+    .drawer .wrap {
+      padding: 12px 0 14px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .drawer a {
+      text-decoration: none;
+      color: rgba(0, 0, 0, .78);
+      padding: 10px 12px;
+      border: 1px solid var(--line2);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .85);
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    main {
+      padding: 28px 0 60px;
+    }
+
+    .head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: flex-end;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line2);
+      background: rgba(255, 255, 255, .75);
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: .3px;
+      width: fit-content;
+    }
+
+    .title {
+      margin-top: 10px;
+      font-family: var(--serif);
+      font-weight: 900;
+      font-size: clamp(28px, 3.6vw, 44px);
+      line-height: 1.1;
+    }
+
+    .sub {
+      margin-top: 10px;
+      color: var(--muted2);
+      line-height: 1.7;
+      font-size: 14.5px;
+      max-width: 780px;
+    }
+
+    .thumb{
+  width: 52px;
+  height: 44px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--line2);
+  background: #eee;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.thumb img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+    .card {
+      margin-top: 14px;
+      border: 1px solid var(--line2);
+      background: rgba(255, 255, 255, .85);
+      border-radius: var(--r);
+      box-shadow: var(--soft);
+      overflow: hidden;
+    }
+
+    .toolbar {
+      padding: 14px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(0, 0, 0, .06);
+    }
+
+    .search {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid var(--line2);
+      background: rgba(0, 0, 0, .03);
+      border-radius: 999px;
+      padding: 10px 12px;
+      min-width: 280px;
+    }
+
+    .search input {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-size: 14px;
+    }
+
+    .tableWrap {
+      overflow: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 900px;
+    }
+
+    th,
+    td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid rgba(0, 0, 0, .06);
+      font-size: 14px;
+      color: rgba(0, 0, 0, .78);
+      white-space: nowrap;
+    }
+
+    th {
+      background: rgba(0, 0, 0, .03);
+      font-weight: 900;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line2);
+      background: rgba(239, 68, 68, .10);
+      border-color: rgba(239, 68, 68, .18);
+      font-size: 12.5px;
+      font-weight: 900;
+    }
+
+    .mini-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .mini {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, .85);
+      border-radius: 10px;
+      padding: 9px 10px;
+      cursor: pointer;
+      font-weight: 900;
+      color: rgba(0, 0, 0, .78);
+      transition: .2s;
+    }
+
+    .mini:hover {
+      transform: translateY(-1px);
+      color: #000;
+      border-color: rgba(0, 0, 0, .18);
+    }
+
+    .mini.primary {
+      background: rgba(34, 197, 94, .10);
+      border-color: rgba(34, 197, 94, .22);
+    }
+
+    footer {
+      border-top: 1px solid var(--line2);
+      padding: 14px 0;
+      color: rgba(0, 0, 0, .55);
+      font-size: 12.8px;
+      text-align: center;
+    }
+
+    @media (max-width: 980px) {
+      .admin-links {
+        display: none;
+      }
+
+      .hamburger {
+        display: grid;
+      }
+
+      .search {
+        min-width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="admin-nav">
+    <div class="wrap">
+      <a class="admin-brand" href="/adminHome">
+        <div class="logo"><i class="fa-solid fa-leaf"></i></div><span>Coffee Admin</span>
+      </a>
+
+      <nav class="admin-links">
+        <a href="/adminHome">Dashboard</a>
+        <a href="/admin-add-product">Add Product</a>
+        <a href="/admin-products">Products</a>
+        <a href="/admin-orders">Orders</a>
+        <a href="/admin-users">Users</a>
+        <a class="active" href="/admin-restore">Restore</a>
+      </nav>
+
+      <div class="admin-actions">
+        <button class="iconbtn" title="Go to Site" onclick="location.href='index.html'"><i
+            class="fa-solid fa-arrow-up-right-from-square"></i></button>
+        <button class="iconbtn" title="Admin"><i class="fa-regular fa-user"></i></button>
+        <button class="iconbtn hamburger" id="menuBtn" title="Menu"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+
+    <div class="drawer" id="drawer">
+      <div class="wrap">
+        <a href="/adminHome">Dashboard</a>
+        <a href="/admin-add-product">Add Product</a>
+        <a href="/admin-products">Products</a>
+        <a href="/admin-orders">Orders</a>
+        <a href="/admin-users">Users</a>
+        <a href="/admin-restore">Restore</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <div class="kicker"><i class="fa-solid fa-trash-arrow-up"></i> Restore</div>
+          <div class="title">Restore Deleted Products</div>
+          <div class="sub">Recover items removed from Products List. (Demo UI)</div>
+        </div>
+      </div>
+
+      <section class="card">
+        <div class="toolbar">
+          <div class="search">
+            <i class="fa-solid fa-magnifying-glass" style="opacity:.65"></i>
+            <input placeholder="Search deleted product..." oninput="filterRows(this.value)" />
+          </div>
+          <div style="color:var(--muted2);font-weight:900;">Showing: <span id="count">2</span></div>
+        </div>
+
+        <div class="tableWrap">
+          <table id="rtable">
+            <thead>
+              <tr>
+                <th>Image</th>
+                <th>Id</th>
+                <th>Product</th>
+                <th>Category</th>
+                <th>Deleted On</th>
+                <th>Reason</th>
+                <th>Status</th>
+                <th style="width:220px;">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+
+              <% for (let index=0; index < restoreProduct.length; index++) { %>
+                <tr>
+                  <td>
+                    <div class="thumb">
+                      <img src="/image/<%=restoreProduct[index].image %>" alt="">
+                    </div>
+                  </td>
+                  <td>
+                    <%= restoreProduct[index]. productId %>
+                  </td>
+                  <td>
+                    <%= restoreProduct[index].Productname %>
+                  </td>
+                  <td>
+                    <%= restoreProduct[index].category %>
+                  </td>
+                  <td>
+                    <%= restoreProduct[index].deletedAt %>
+                  </td>
+                  <td>
+                    <%=restoreProduct[index].deleteReason %>
+                  </td>
+                  <td><span class="badge"><i class="fa-regular fa-trash-can"></i>
+                      <%= restoreProduct[index]. status %>
+                    </span></td>
+                  <td class="mini-actions">
+                    <button class="mini primary"
+                      onclick="window.location='/postAdminRestore?productId=<%=restoreProduct[index]._id %>'"><i
+                        class="fa-solid fa-rotate-left"></i> Restore</button>
+                    <button class="mini" onclick="alert('Delete permanently (demo)')"><i class="fa-solid fa-xmark"></i>
+                      Remove</button>
+                  </td>
+                </tr>
+                <% } %>
+
+            </tbody>
+          </table>
+
+
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">Copyright: © 2026 Coffee Admin</div>
+  </footer>
+
+  <script>
+    const btn = document.getElementById("menuBtn");
+    const drawer = document.getElementById("drawer");
+    btn?.addEventListener("click", () => drawer.classList.toggle("open"));
+
+    function filterRows(q) {
+      q = (q || "").toLowerCase().trim();
+      const rows = [...document.querySelectorAll("#rtable tbody tr")];
+      let visible = 0;
+      rows.forEach(r => {
+        const show = r.innerText.toLowerCase().includes(q);
+        r.style.display = show ? "" : "none";
+        if (show) visible++;
+      });
+      document.getElementById("count").textContent = visible;
+    }
+  </script>
+</body>
+
+</html>

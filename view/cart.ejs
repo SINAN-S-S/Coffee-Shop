@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Koffee • Cart</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+ <style>
+  *{margin:0;padding:0;box-sizing:border-box}
+
+  :root{
+    /* ===== WHITE THEME ===== */
+    --bg:#ffffff;
+    --panel:#ffffff;
+    --panel2:#ffffff;
+
+    --text:#161616;
+    --muted: rgba(0,0,0,.72);
+    --muted2: rgba(0,0,0,.55);
+
+    --line: rgba(0,0,0,.12);
+    --line2: rgba(0,0,0,.08);
+
+    --btn:#8b4a20;
+    --btn2:#6f3514;
+
+    --shadow: 0 18px 45px rgba(0,0,0,.12);
+    --soft: 0 12px 26px rgba(0,0,0,.10);
+
+    --serif:"Playfair Display",serif;
+    --sans:"Inter",system-ui,Arial;
+    --r:16px;
+  }
+
+  body{
+    font-family: var(--sans);
+    color: var(--text);
+    background:
+      radial-gradient(1200px 800px at 15% 10%, rgba(139,74,32,.10), transparent 55%),
+      radial-gradient(900px 700px at 80% 30%, rgba(0,0,0,.03), transparent 55%),
+      #fff;
+    min-height:100vh;
+  }
+
+  /* ===== NAV ===== */
+  .nav{
+    position: fixed; inset: 0 0 auto 0; height: 76px;
+    display:flex; align-items:center; z-index:100;
+    background: rgba(255,255,255,.88);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .wrap{ width:min(1200px, 92%); margin:0 auto; }
+  .nav .wrap{ display:flex; align-items:center; justify-content:space-between; gap:18px; }
+
+  .brand{
+    display:flex; align-items:center; gap:10px;
+    font-family: var(--serif);
+    font-weight:800;
+    letter-spacing:.4px;
+    font-size: 26px;
+    text-decoration:none;
+    color: var(--text);
+  }
+  .brand .logo{
+    width:36px;height:36px;border-radius:50%;
+    border:1px solid var(--line);
+    display:grid;place-items:center;
+    background:#fff;
+  }
+  .brand .logo i{ color: var(--text); opacity:.9; }
+
+  .iconbtn{
+    width:40px;height:40px;border-radius:999px;
+    border:1px solid var(--line);
+    background: rgba(0,0,0,.03);
+    color: rgba(0,0,0,.75);
+    display:grid; place-items:center;
+    cursor:pointer; transition:.2s;
+  }
+  .iconbtn:hover{
+    color:#000;
+    border-color: rgba(0,0,0,.22);
+    transform: translateY(-1px);
+    background: rgba(139,74,32,.08);
+  }
+
+  /* ===== PAGE ===== */
+  main{ padding-top: 96px; padding-bottom: 60px; }
+
+  .head{
+    display:flex; align-items:flex-end; justify-content:space-between; gap:16px;
+    margin-bottom: 18px;
+  }
+
+  .kicker{
+    display:inline-flex; align-items:center; gap:8px;
+    padding: 7px 12px; border-radius: 999px;
+    border: 1px solid var(--line2);
+    background: rgba(0,0,0,.03);
+    color: var(--muted);
+    font-size: 12px; letter-spacing:.3px;
+  }
+
+  .title{
+    font-family: var(--serif);
+    font-size: clamp(30px, 4vw, 44px);
+    font-weight: 800;
+    margin-top: 10px;
+  }
+
+  .sub{
+    color: var(--muted2);
+    margin-top: 10px;
+    line-height: 1.7;
+    font-size: 14.5px;
+    max-width: 720px;
+  }
+
+  .layout{
+    display:grid;
+    grid-template-columns: 1.35fr .65fr;
+    gap: 18px;
+    align-items:start;
+    margin-top: 18px;
+  }
+
+  .card{
+    border-radius: var(--r);
+    border: 1px solid rgba(0,0,0,.08);
+    background: #fff;
+    box-shadow: var(--soft);
+    overflow:hidden;
+  }
+
+  /* ===== CART LIST ===== */
+  .cartlist{ padding: 14px; display:grid; gap:12px; }
+
+  .item{
+    display:grid;
+    grid-template-columns: 90px 1fr auto;
+    gap: 12px;
+    align-items:center;
+    padding: 12px;
+    border-radius: 14px;
+    border: 1px solid rgba(0,0,0,.10);
+    background: rgba(0,0,0,.02);
+  }
+
+  .img{
+    width:90px;height:80px;border-radius: 14px;
+    background: #eee center/cover no-repeat;
+    border: 1px solid rgba(0,0,0,.10);
+  }
+
+  .info h4{
+    font-family: var(--serif);
+    font-weight: 800;
+    font-size: 18px;
+    margin-bottom: 4px;
+    color: var(--text);
+  }
+  .info p{ color: var(--muted2); font-size: 13.5px; line-height: 1.5; }
+
+  .qty{
+    display:flex; align-items:center; gap:10px; justify-content:flex-end;
+    margin-top: 8px;
+  }
+
+  .qbtn{
+    width:34px;height:34px;border-radius: 10px;
+    border: 1px solid rgba(0,0,0,.12);
+    background: rgba(0,0,0,.03);
+    color: rgba(0,0,0,.80);
+    cursor:pointer; transition:.2s;
+    font-weight: 800;
+  }
+  .qbtn:hover{
+    transform: translateY(-1px);
+    border-color: rgba(0,0,0,.20);
+    background: rgba(139,74,32,.10);
+    color:#000;
+  }
+  .qty span{
+    min-width: 22px;
+    text-align:center;
+    color: rgba(0,0,0,.88);
+    font-weight:800;
+  }
+
+  .priceTag{
+    text-align:right;
+    color: rgba(0,0,0,.88);
+    font-weight: 900;
+    white-space:nowrap;
+  }
+
+  .remove{
+    display:inline-flex; gap:8px; align-items:center;
+    color: rgba(0,0,0,.60);
+    text-decoration:none;
+    font-size: 13px;
+    margin-top: 8px;
+  }
+  .remove:hover{ color:#000; }
+
+  /* ===== SUMMARY ===== */
+  .rightCol{ padding: 14px; }
+
+  .sumrow{
+    display:flex; justify-content:space-between; align-items:center;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(0,0,0,.08);
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .sumrow strong{ color: rgba(0,0,0,.88); }
+
+  .btn{
+    width:100%;
+    border:none;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: var(--btn);
+    color: #fff;
+    cursor:pointer;
+    font-weight: 900;
+    letter-spacing:.2px;
+    box-shadow: 0 14px 30px rgba(0,0,0,.14);
+    transition:.2s;
+    margin-top: 12px;
+    display:flex; align-items:center; justify-content:center; gap:10px;
+  }
+  .btn:hover{ background: var(--btn2); transform: translateY(-1px); }
+
+  .ghost{
+    width:100%;
+    margin-top: 10px;
+    border: 1px solid rgba(0,0,0,.12);
+    background: rgba(0,0,0,.03);
+    color: rgba(0,0,0,.88);
+    padding: 12px 16px;
+    border-radius: 12px;
+    cursor:pointer;
+    font-weight: 900;
+    transition:.2s;
+  }
+  .ghost:hover{
+    transform: translateY(-1px);
+    border-color: rgba(0,0,0,.20);
+    background: rgba(139,74,32,.08);
+    color:#000;
+  }
+
+  @media (max-width: 980px){
+    .layout{ grid-template-columns: 1fr; }
+    .item{ grid-template-columns: 80px 1fr; }
+    .priceTag{ text-align:left; margin-top: 6px; }
+    .qty{ justify-content:flex-start; }
+  }
+</style>
+</head>
+
+<body>
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="/">
+        <div class="logo"><i class="fa-solid fa-leaf"></i></div>
+        <span>Coffee</span>
+      </a>
+
+      <div style="display:flex; gap:10px; align-items:center;">
+        <button class="iconbtn" title="Back" onclick="history.back()"><i class="fa-solid fa-arrow-left"></i></button>
+        <button class="iconbtn" title="Account" onclick="location.href='/login'"><i class="fa-regular fa-user"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <span class="kicker"><i class="fa-solid fa-cart-shopping"></i> Your Cart</span>
+          <div class="title">Cart</div>
+          <div class="sub">Review your items and proceed to checkout.</div>
+        </div>
+      </div>
+
+      <section class="layout">
+        <div class="card">
+          <div class="cartlist">
+            <!-- Item 1 -->
+            <div class="item">
+              <div class="img" style="background-image:url('https://images.unsplash.com/photo-1459755486867-b55449bb39ff?auto=format&fit=crop&w=800&q=80')"></div>
+              <div class="info">
+                <h4>Classic Espresso</h4>
+                <p>Strong, rich, and bold — deep roast.</p>
+                <div class="qty">
+                  <button class="qbtn" onclick="dec(0)">-</button>
+                  <span id="q0">1</span>
+                  <button class="qbtn" onclick="inc(0)">+</button>
+                </div>
+                <a class="remove" href="#" onclick="event.preventDefault(); alert('Remove (demo)');">
+                  <i class="fa-regular fa-trash-can"></i> Remove
+                </a>
+              </div>
+              <div class="priceTag">₹199</div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="item">
+              <div class="img" style="background-image:url('https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=800&q=80')"></div>
+              <div class="info">
+                <h4>Caramel Latte</h4>
+                <p>Creamy latte with caramel sweetness.</p>
+                <div class="qty">
+                  <button class="qbtn" onclick="dec(1)">-</button>
+                  <span id="q1">1</span>
+                  <button class="qbtn" onclick="inc(1)">+</button>
+                </div>
+                <a class="remove" href="#" onclick="event.preventDefault(); alert('Remove (demo)');">
+                  <i class="fa-regular fa-trash-can"></i> Remove
+                </a>
+              </div>
+              <div class="priceTag">₹149</div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="card">
+          <div class="rightCol">
+            <div class="sumrow"><span>Subtotal</span><strong id="subtotal">₹348</strong></div>
+            <div class="sumrow"><span>Delivery</span><strong>₹30</strong></div>
+            <div class="sumrow"><span>Discount</span><strong>₹0</strong></div>
+            <div class="sumrow" style="border-bottom:none;"><span>Total</span><strong id="total">₹378</strong></div>
+
+            <button class="btn" onclick="location.href='/order'"><i class="fa-solid fa-bolt"></i> Proceed to Order</button>
+            <button class="ghost" onclick="location.href='/#shop'">Continue Shopping</button>
+
+            <p style="margin-top:12px;color:var(--muted2);font-size:13px;line-height:1.6;">
+              Tip: You can customize your drinks before placing the order.
+            </p>
+          </div>
+        </aside>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    // Demo quantity + totals
+    const prices = [199, 149];
+    const qty = [1, 1];
+
+    function money(n){ return "₹" + n; }
+
+    function recalc(){
+      const sub = prices.reduce((s,p,i)=> s + p*qty[i], 0);
+      document.getElementById("subtotal").textContent = money(sub);
+      document.getElementById("total").textContent = money(sub + 30);
+    }
+    function inc(i){ qty[i]++; document.getElementById("q"+i).textContent = qty[i]; recalc(); }
+    function dec(i){ qty[i] = Math.max(1, qty[i]-1); document.getElementById("q"+i).textContent = qty[i]; recalc(); }
+    recalc();
+  </script>
+</body>
+</html>

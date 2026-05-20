@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coffee • Admin Dashboard</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    :root{
+      --bg:#ffffff;
+      --panel:#ffffff;
+      --text:#141414;
+
+      --muted: rgba(0,0,0,.72);
+      --muted2: rgba(0,0,0,.55);
+
+      --line: rgba(0,0,0,.12);
+      --line2: rgba(0,0,0,.08);
+
+      --primary:#8b4a20;
+      --primary2:#6f3514;
+
+      --soft: 0 12px 26px rgba(0,0,0,.10);
+      --shadow: 0 18px 45px rgba(0,0,0,.12);
+
+      --serif:"Playfair Display",serif;
+      --sans:"Inter",system-ui,Arial;
+      --r:16px;
+    }
+
+    body{
+      font-family: var(--sans);
+      color: var(--text);
+      background:
+        radial-gradient(1200px 800px at 15% 10%, rgba(139,74,32,.10), transparent 55%),
+        radial-gradient(900px 700px at 80% 30%, rgba(0,0,0,.03), transparent 55%),
+        #fff;
+      min-height:100vh;
+    }
+
+    .wrap{ width:min(1200px,92%); margin:0 auto; }
+
+    /* ===== NAV ===== */
+    .admin-nav{
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255,255,255,.90);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .admin-nav .wrap{
+      height: 72px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 14px;
+    }
+    .admin-brand{
+      display:flex;align-items:center;gap:10px;
+      font-family: var(--serif);
+      font-weight: 900;
+      font-size: 24px;
+      color: var(--text);
+      text-decoration:none;
+    }
+    .admin-brand .logo{
+      width:36px;height:36px;border-radius:50%;
+      border:1px solid var(--line);
+      display:grid;place-items:center;
+      background:#fff;
+    }
+    .admin-links{
+      display:flex;
+      gap: 18px;
+      align-items:center;
+      flex-wrap: wrap;
+    }
+    .admin-links a{
+      text-decoration:none;
+      color: var(--muted);
+      font-size: 14px;
+      padding: 6px 0;
+      transition:.2s;
+      position: relative;
+    }
+    .admin-links a:hover{ color:#000; }
+    .admin-links a.active::after{
+      content:"";
+      position:absolute;
+      left:0;right:0;bottom:-10px;
+      height:2px;border-radius:99px;
+      background: rgba(0,0,0,.35);
+    }
+
+    .admin-actions{ display:flex;align-items:center;gap:10px; }
+    .iconbtn{
+      width:40px;height:40px;border-radius:999px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.75);
+      display:grid;place-items:center;
+      cursor:pointer;
+      transition:.2s;
+      color: rgba(0,0,0,.70);
+    }
+    .iconbtn:hover{ transform: translateY(-1px); color:#000; border-color: rgba(0,0,0,.20); }
+
+    .hamburger{ display:none; }
+
+    /* ===== PAGE ===== */
+    main{ padding: 28px 0 60px; }
+    .page-head{
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap:16px;
+      margin-top: 10px;
+      margin-bottom: 18px;
+    }
+    .kicker{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line2);
+      background: rgba(255,255,255,.75);
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing:.3px;
+      width: fit-content;
+    }
+    .title{
+      margin-top: 10px;
+      font-family: var(--serif);
+      font-weight: 900;
+      font-size: clamp(28px, 3.6vw, 44px);
+      line-height: 1.1;
+    }
+    .sub{
+      margin-top: 10px;
+      color: var(--muted2);
+      line-height: 1.7;
+      font-size: 14.5px;
+      max-width: 720px;
+    }
+
+    .btn{
+      border:none;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: var(--primary);
+      color:#fff;
+      cursor:pointer;
+      font-weight: 800;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      transition:.2s;
+      box-shadow: 0 10px 22px rgba(0,0,0,.12);
+      text-decoration:none;
+      white-space: nowrap;
+    }
+    .btn:hover{ background: var(--primary2); transform: translateY(-1px); }
+    .ghost{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.75);
+      color: rgba(0,0,0,.78);
+      padding: 12px 16px;
+      border-radius: 12px;
+      cursor:pointer;
+      font-weight: 800;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      transition:.2s;
+      text-decoration:none;
+      white-space: nowrap;
+    }
+    .ghost:hover{ transform: translateY(-1px); border-color: rgba(0,0,0,.18); color:#000; }
+
+    /* ===== CARDS ===== */
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .card{
+      border: 1px solid var(--line2);
+      background: rgba(255,255,255,.78);
+      border-radius: var(--r);
+      box-shadow: var(--soft);
+      overflow:hidden;
+    }
+    .card .p{ padding: 16px; }
+    .stat-top{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 10px;
+    }
+    .stat-ico{
+      width:44px;height:44px;border-radius: 14px;
+      border: 1px solid var(--line2);
+      background: rgba(139,74,32,.10);
+      display:grid;
+      place-items:center;
+      color: var(--primary);
+    }
+    .stat-k{
+      color: var(--muted2);
+      font-size: 13px;
+      margin-top: 10px;
+    }
+    .stat-v{
+      font-size: 26px;
+      font-weight: 900;
+      margin-top: 6px;
+      letter-spacing: .2px;
+    }
+    .stat-foot{
+      margin-top: 10px;
+      color: var(--muted2);
+      font-size: 12.8px;
+      line-height: 1.5;
+    }
+
+    /* ===== TWO COLS ===== */
+    .two{
+      margin-top: 14px;
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 14px;
+      align-items:start;
+    }
+    .card-title{
+      font-family: var(--serif);
+      font-weight: 900;
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    /* ===== TABLE ===== */
+    .tableWrap{ overflow:auto; border-top: 1px solid var(--line2); }
+    table{ width:100%; border-collapse: collapse; min-width: 720px; }
+    th, td{
+      padding: 12px 14px;
+      text-align:left;
+      border-bottom: 1px solid rgba(0,0,0,.06);
+      font-size: 14px;
+      color: rgba(0,0,0,.78);
+      white-space: nowrap;
+    }
+    th{
+      background: rgba(0,0,0,.03);
+      font-weight: 900;
+      color: rgba(0,0,0,.78);
+    }
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line2);
+      background: rgba(255,255,255,.85);
+      font-size: 12.5px;
+      font-weight: 800;
+      color: rgba(0,0,0,.70);
+    }
+    .badge.ok{ background: rgba(34,197,94,.10); border-color: rgba(34,197,94,.22); color: rgba(0,0,0,.75); }
+    .badge.wait{ background: rgba(245,158,11,.12); border-color: rgba(245,158,11,.25); color: rgba(0,0,0,.75); }
+    .mini-actions{ display:flex; gap:8px; }
+    .mini{
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.85);
+      border-radius: 10px;
+      padding: 9px 10px;
+      cursor:pointer;
+      font-weight: 900;
+      color: rgba(0,0,0,.78);
+      transition:.2s;
+    }
+    .mini:hover{ transform: translateY(-1px); color:#000; border-color: rgba(0,0,0,.18); }
+    .mini.primary{
+      border:none;
+      background: rgba(139,74,32,.14);
+      color: var(--primary2);
+    }
+
+    /* ===== QUICK LINKS ===== */
+    .quick{
+      display:grid;
+      gap: 10px;
+    }
+    .qlink{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--line2);
+      background: rgba(255,255,255,.85);
+      text-decoration:none;
+      color: rgba(0,0,0,.80);
+      transition:.2s;
+    }
+    .qlink:hover{ transform: translateY(-1px); border-color: rgba(0,0,0,.16); color:#000; }
+    .ql-left{ display:flex; align-items:center; gap:10px; }
+    .ql-ico{
+      width:38px;height:38px;border-radius: 12px;
+      border: 1px solid var(--line2);
+      background: rgba(0,0,0,.03);
+      display:grid;place-items:center;
+      color: rgba(0,0,0,.70);
+    }
+
+    /* ===== FOOTER (same style) ===== */
+    .kfooter{
+      margin-top: 0;
+      background: #fff;
+      border-top: 1px solid var(--line2);
+    }
+    .kfooter-news{
+      background: #caa98a;
+      color: #20140e;
+      border-bottom: 1px solid rgba(0,0,0,.12);
+    }
+    .kfooter-news-grid{
+      width: min(1200px, 92%);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.1fr 1.4fr;
+      gap: 28px;
+      padding: 22px 0;
+    }
+    .kfooter-news-left h3{
+      font-family: var(--serif);
+      font-size: clamp(20px, 2.2vw, 30px);
+      line-height: 1.15;
+      font-weight: 900;
+    }
+    .kfooter-news-right p{
+      margin-bottom: 12px;
+      font-size: 13.5px;
+      opacity: .9;
+      max-width: 520px;
+    }
+    .kfooter-form{
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      max-width: 520px;
+    }
+    .kfooter-form input{
+      flex: 1;
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid rgba(0,0,0,.18);
+      background: rgba(255,255,255,.55);
+      outline: none;
+      padding: 0 12px;
+      font-size: 13px;
+      color: #1a120d;
+    }
+    .kfooter-form input::placeholder{ color: rgba(26,18,13,.6); }
+    .kfooter-form button{
+      width: 52px;
+      height: 44px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      background: #14100d;
+      color: #fff;
+      transition: .2s;
+    }
+    .kfooter-form button:hover{ transform: translateY(-1px); opacity: .92; }
+
+    .kfooter-main{
+      background: linear-gradient(180deg, rgba(0,0,0,.02), rgba(0,0,0,.04));
+    }
+    .kfooter-grid{
+      width: min(1200px, 92%);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 18px;
+      padding: 28px 0;
+    }
+    .kfooter-box{
+      border: 1px solid var(--line2);
+      background: rgba(255,255,255,.85);
+      border-radius: var(--r);
+      padding: 18px;
+      box-shadow: var(--soft);
+    }
+    .kfooter-logoCard{
+      border: 1px solid rgba(0,0,0,.10);
+      background: rgba(0,0,0,.03);
+      border-radius: 14px;
+      padding: 18px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 12px;
+    }
+    .kfooter-logoText{
+      font-family: var(--serif);
+      font-size: 30px;
+      font-weight: 900;
+      letter-spacing: .6px;
+    }
+    .kfooter-desc{ color: var(--muted); font-size: 13.8px; line-height: 1.65; }
+    .kfooter-title{ font-family: var(--serif); font-size: 20px; font-weight: 900; margin-bottom: 12px; }
+    .kfooter-contact{ display:grid; gap: 10px; color: var(--muted); font-size: 13.8px; }
+    .kfooter-contact span{ color: rgba(0,0,0,.86); font-weight: 900; }
+    .kfooter-address{ margin-top: 16px; color: var(--muted2); font-size: 13.4px; line-height: 1.6; }
+    .kfooter-media{
+      position: relative;
+      height: 140px;
+      border-radius: 14px;
+      border: 1px solid rgba(0,0,0,.10);
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, rgba(0,0,0,.06), rgba(0,0,0,.35)),
+        url("https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=1400&q=80")
+        center/cover no-repeat;
+    }
+    .kfooter-play{
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+    }
+    .kfooter-play i{
+      width: 52px;
+      height: 52px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      background: rgba(255,255,255,.80);
+      border: 1px solid rgba(0,0,0,.16);
+      color: #14100d;
+      transition: .2s;
+    }
+    .kfooter-media:hover .kfooter-play i{ transform: translateY(-2px); border-color: rgba(0,0,0,.25); }
+    .kfooter-social{
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .kfooter-social a{
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      text-decoration: none;
+      color: rgba(0,0,0,.80);
+      background: rgba(0,0,0,.03);
+      border: 1px solid rgba(0,0,0,.10);
+      transition: .2s;
+    }
+    .kfooter-social a:hover{
+      transform: translateY(-2px);
+      border-color: rgba(0,0,0,.18);
+      background: rgba(139,74,32,.10);
+      color: rgba(0,0,0,.92);
+    }
+    .kfooter-bottom{
+      border-top: 1px solid var(--line2);
+      padding: 14px 0;
+      color: rgba(0,0,0,.55);
+      font-size: 12.8px;
+      text-align: center;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 980px){
+      .grid{ grid-template-columns: repeat(2, 1fr); }
+      .two{ grid-template-columns: 1fr; }
+      .admin-links{ display:none; }
+      .hamburger{ display:grid; }
+      .kfooter-news-grid{ grid-template-columns: 1fr; gap: 12px; }
+      .kfooter-grid{ grid-template-columns: 1fr; }
+      .page-head{ flex-direction: column; align-items:flex-start; }
+    }
+    @media (max-width: 560px){
+      .grid{ grid-template-columns: 1fr; }
+    }
+
+    /* mobile drawer */
+    .drawer{
+      display:none;
+      border-top:1px solid var(--line2);
+      background: rgba(255,255,255,.92);
+    }
+    .drawer.open{ display:block; }
+    .drawer .wrap{ padding: 12px 0 14px; display:grid; gap:10px; }
+    .drawer a{
+      text-decoration:none;
+      color: rgba(0,0,0,.78);
+      padding: 10px 12px;
+      border: 1px solid var(--line2);
+      border-radius: 12px;
+      background: rgba(255,255,255,.85);
+      font-weight: 800;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <header class="admin-nav">
+    <div class="wrap">
+      <a class="admin-brand" href="/adminHome">
+        <div class="logo"><i class="fa-solid fa-leaf"></i></div>
+        <span>Coffee Admin</span>
+      </a>
+
+      <nav class="admin-links">
+        <a class="active" href="/adminHome">Dashboard</a>
+        <a href="/admin-add-product">Add Product</a>
+        <a href="/admin-products">Products</a>
+        <a href="/admin-orders">Orders</a>
+        <a href="/admin-users">Users</a>
+        <a href="/admin-restore">Restore</a>
+      </nav>
+
+      <div class="admin-actions">
+        <button class="iconbtn" title="Go to Site" onclick="location.href='/'">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </button>
+        <button class="iconbtn" title="Admin Profile">
+          <i class="fa-regular fa-user"></i>
+        </button>
+        <button class="iconbtn hamburger" id="menuBtn" title="Menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div class="drawer" id="drawer">
+      <div class="wrap">
+        <a href="/adminHome">Dashboard</a>
+        <a href="/admin-add-product">Add Product</a>
+        <a href="/admin-products">Products</a>
+        <a href="/admin-orders">Orders</a>
+        <a href="/admin-users">Users</a>
+        <a href="/admin-restore">Restore</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- PAGE -->
+  <main>
+    <div class="wrap">
+      <div class="page-head">
+        <div>
+          <div class="kicker"><i class="fa-solid fa-chart-line"></i> Admin</div>
+          <div class="title">Dashboard</div>
+          <div class="sub">Manage products, orders, and users — everything in one place.</div>
+        </div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a class="ghost" href="/admin-products"><i class="fa-solid fa-boxes-stacked"></i> View Products</a>
+          <a class="btn" href="/admin-add-product"><i class="fa-solid fa-circle-plus"></i> Add Product</a>
+        </div>
+      </div>
+
+      <!-- STATS -->
+      <section class="grid">
+        <div class="card">
+          <div class="p">
+            <div class="stat-top">
+              <div>
+                <div class="stat-k">Total Products</div>
+                <div class="stat-v">48</div>
+              </div>
+              <div class="stat-ico"><i class="fa-solid fa-mug-hot"></i></div>
+            </div>
+            <div class="stat-foot">Active items in catalog.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="p">
+            <div class="stat-top">
+              <div>
+                <div class="stat-k">Orders Today</div>
+                <div class="stat-v">12</div>
+              </div>
+              <div class="stat-ico"><i class="fa-solid fa-bag-shopping"></i></div>
+            </div>
+            <div class="stat-foot">New orders since morning.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="p">
+            <div class="stat-top">
+              <div>
+                <div class="stat-k">Pending</div>
+                <div class="stat-v">5</div>
+              </div>
+              <div class="stat-ico"><i class="fa-solid fa-hourglass-half"></i></div>
+            </div>
+            <div class="stat-foot">Waiting to be shipped/delivered.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="p">
+            <div class="stat-top">
+              <div>
+                <div class="stat-k">Users</div>
+                <div class="stat-v">203</div>
+              </div>
+              <div class="stat-ico"><i class="fa-solid fa-users"></i></div>
+            </div>
+            <div class="stat-foot">Registered customers.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TWO COLS -->
+      <section class="two">
+        <!-- Recent Orders -->
+        <div class="card">
+          <div class="p">
+            <div class="card-title">Recent Orders</div>
+            <div style="color:var(--muted2);font-size:14px;line-height:1.6;">
+              Quick view of the latest orders (demo).
+            </div>
+          </div>
+
+          <div class="tableWrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Customer</th>
+                  <th>Total</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>#1023</td>
+                  <td>Sinan K</td>
+                  <td>₹378</td>
+                  <td><span class="badge wait"><i class="fa-solid fa-clock"></i> Pending</span></td>
+                  <td class="mini-actions">
+                    <button class="mini primary" onclick="alert('Open order (demo)')"><i class="fa-regular fa-eye"></i></button>
+                    <button class="mini" onclick="alert('Mark delivered (demo)')"><i class="fa-solid fa-check"></i></button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>#1022</td>
+                  <td>Rahul</td>
+                  <td>₹199</td>
+                  <td><span class="badge ok"><i class="fa-solid fa-truck"></i> Delivered</span></td>
+                  <td class="mini-actions">
+                    <button class="mini primary" onclick="alert('Open order (demo)')"><i class="fa-regular fa-eye"></i></button>
+                    <button class="mini" onclick="alert('Invoice (demo)')"><i class="fa-regular fa-file-lines"></i></button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>#1021</td>
+                  <td>Ameen</td>
+                  <td>₹159</td>
+                  <td><span class="badge wait"><i class="fa-solid fa-clock"></i> Processing</span></td>
+                  <td class="mini-actions">
+                    <button class="mini primary" onclick="alert('Open order (demo)')"><i class="fa-regular fa-eye"></i></button>
+                    <button class="mini" onclick="alert('Update status (demo)')"><i class="fa-solid fa-pen"></i></button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="p" style="border-top:1px solid var(--line2); display:flex; justify-content:flex-end;">
+            <a class="ghost" href="/admin-orders"><i class="fa-solid fa-arrow-right"></i> View all orders</a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="card">
+          <div class="p">
+            <div class="card-title">Quick Actions</div>
+            <div style="color:var(--muted2);font-size:14px;line-height:1.6;">
+              Fast shortcuts for admin work.
+            </div>
+          </div>
+
+          <div class="p quick">
+            <a class="qlink" href="/admin-add-product">
+              <div class="ql-left">
+                <div class="ql-ico"><i class="fa-solid fa-circle-plus"></i></div>
+                <div>
+                  <div style="font-weight:900;">Add Product</div>
+                  <div style="font-size:13px;color:var(--muted2);margin-top:2px;">Create a new item</div>
+                </div>
+              </div>
+              <i class="fa-solid fa-chevron-right"></i>
+            </a>
+
+            <a class="qlink" href="/admin-products">
+              <div class="ql-left">
+                <div class="ql-ico"><i class="fa-solid fa-boxes-stacked"></i></div>
+                <div>
+                  <div style="font-weight:900;">Products List</div>
+                  <div style="font-size:13px;color:var(--muted2);margin-top:2px;">Edit / delete items</div>
+                </div>
+              </div>
+              <i class="fa-solid fa-chevron-right"></i>
+            </a>
+
+            <a class="qlink" href="/admin-users">
+              <div class="ql-left">
+                <div class="ql-ico"><i class="fa-solid fa-users"></i></div>
+                <div>
+                  <div style="font-weight:900;">Users</div>
+                  <div style="font-size:13px;color:var(--muted2);margin-top:2px;">Block / unblock</div>
+                </div>
+              </div>
+              <i class="fa-solid fa-chevron-right"></i>
+            </a>
+
+            <a class="qlink" href="/admin-restore">
+              <div class="ql-left">
+                <div class="ql-ico"><i class="fa-solid fa-trash-arrow-up"></i></div>
+                <div>
+                  <div style="font-weight:900;">Restore</div>
+                  <div style="font-size:13px;color:var(--muted2);margin-top:2px;">Recover deleted items</div>
+                </div>
+              </div>
+              <i class="fa-solid fa-chevron-right"></i>
+            </a>
+
+            <button class="btn" style="width:100%;justify-content:center;" onclick="alert('Export report (demo)')">
+              <i class="fa-solid fa-file-export"></i> Export Report
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="kfooter">
+      <div class="kfooter-bottom">
+        <div class="wrap">Copyright: © 2026 Coffee Admin</div>
+      </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const btn = document.getElementById("menuBtn");
+    const drawer = document.getElementById("drawer");
+    if(btn){
+      btn.addEventListener("click", ()=> drawer.classList.toggle("open"));
+    }
+  </script>
+</body>
+</html>

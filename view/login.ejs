@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Koffee • Login</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <style>
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  :root{
+    /* ===== WHITE THEME TOKENS ===== */
+    --bg:#ffffff;
+    --panel:#ffffff;
+    --panel2:#f6f6f6;
+
+    --text:#161616;
+    --muted: rgba(0,0,0,.72);
+    --muted2: rgba(0,0,0,.55);
+
+    --line: rgba(0,0,0,.12);
+    --line2: rgba(0,0,0,.08);
+
+    --btn:#8b4a20;
+    --btn2:#6f3514;
+    --chip: rgba(139,74,32,.12);
+
+    --shadow: 0 18px 45px rgba(0,0,0,.12);
+    --soft: 0 12px 26px rgba(0,0,0,.10);
+
+    --serif: "Playfair Display", serif;
+    --sans: "Inter", system-ui, Arial;
+    --r: 16px;
+  }
+
+  body{
+    font-family: var(--sans);
+    color: var(--text);
+    background:
+      radial-gradient(1200px 800px at 15% 10%, rgba(139,74,32,.10), transparent 55%),
+      radial-gradient(900px 700px at 80% 30%, rgba(0,0,0,.03), transparent 55%),
+      var(--bg);
+    min-height:100vh;
+  }
+
+  /* ====== NAV ====== */
+  .nav{
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: 76px;
+    display:flex;
+    align-items:center;
+    z-index: 100;
+    background: rgba(255,255,255,.88);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav .wrap{
+    width:min(1200px, 92%);
+    margin:0 auto;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:18px;
+  }
+
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family: var(--serif);
+    font-weight:800;
+    letter-spacing:.4px;
+    font-size: 26px;
+    text-decoration:none;
+    color: var(--text);
+  }
+  .brand .logo{
+    width:36px; height:36px;
+    border-radius:50%;
+    border: 1px solid var(--line);
+    display:grid; place-items:center;
+    background:#fff;
+  }
+  .brand .logo i{ font-size:16px; opacity:.9; color: var(--text); }
+
+  .navlinks{ display:flex; gap:18px; align-items:center; }
+  .navlinks a{
+    color: var(--muted);
+    text-decoration:none;
+    font-size: 14.5px;
+    letter-spacing:.2px;
+    padding: 6px 0;
+    transition:.2s;
+  }
+  .navlinks a:hover{ color:#000; }
+
+  /* ====== PAGE LAYOUT ====== */
+  .page{
+    padding-top: 76px;
+    min-height: 100vh;
+    display:grid;
+    place-items:center;
+    padding-bottom: 50px;
+  }
+  .wrap{ width:min(1200px, 92%); margin:0 auto; }
+
+  /* ====== AUTH GRID ====== */
+  .auth{
+    width: min(980px, 100%);
+    display:grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 18px;
+    align-items: stretch;
+  }
+
+  .panel{
+    border-radius: var(--r);
+    border: 1px solid var(--line2);
+    background: #fff;
+    box-shadow: var(--shadow);
+    overflow:hidden;
+  }
+
+  /* LEFT IMAGE PANEL (keep image, just white-friendly overlay) */
+  .heroSide{
+    padding: 26px;
+    background:
+      linear-gradient(0deg, rgba(255,255,255,.15), rgba(0,0,0,.50)),
+      url("https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=1400&q=80")
+      center/cover no-repeat;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+    gap:10px;
+    min-height: 420px;
+  }
+
+  .kicker{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,.22);
+    background: rgba(255,255,255,.18);
+    color: rgba(255,255,255,.92);
+    font-size: 12px;
+    letter-spacing:.3px;
+    width: fit-content;
+    backdrop-filter: blur(8px);
+  }
+
+  .heroSide h2{
+    font-family: var(--serif);
+    font-size: clamp(26px, 3vw, 36px);
+    font-weight: 800;
+    line-height: 1.1;
+    color:#fff;
+    text-shadow: 0 10px 30px rgba(0,0,0,.35);
+  }
+  .heroSide p{
+    color: rgba(255,255,255,.85);
+    font-size: 14px;
+    line-height: 1.7;
+    max-width: 420px;
+    text-shadow: 0 10px 30px rgba(0,0,0,.25);
+  }
+
+  /* RIGHT FORM PANEL */
+  .formSide{ padding: 26px; }
+  .title{
+    font-family: var(--serif);
+    font-weight: 800;
+    font-size: 34px;
+    line-height: 1.1;
+    margin-top: 10px;
+    color:#111;
+  }
+  .sub{
+    color: var(--muted2);
+    margin-top: 10px;
+    line-height: 1.7;
+    font-size: 14px;
+  }
+
+  form{ margin-top: 18px; display:grid; gap: 12px; }
+  label{ font-size: 13px; color: rgba(0,0,0,.75); }
+
+  .field{
+    border: 1px solid rgba(0,0,0,.12);
+    background: rgba(0,0,0,.03);
+    border-radius: 12px;
+    padding: 12px 12px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    transition: .2s;
+  }
+  .field:focus-within{
+    border-color: rgba(139,74,32,.45);
+    box-shadow: 0 0 0 4px rgba(139,74,32,.12);
+    background:#fff;
+  }
+  .field i{ color: rgba(0,0,0,.45); }
+
+  .field input{
+    width:100%;
+    border:none;
+    outline:none;
+    background: transparent;
+    color: var(--text);
+    font-size: 14px;
+  }
+
+  .row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap: 10px;
+    margin-top: 4px;
+    color: var(--muted2);
+    font-size: 13px;
+  }
+  .row a{
+    color: rgba(0,0,0,.70);
+    text-decoration:none;
+    border-bottom:1px solid rgba(0,0,0,.18);
+  }
+  .row a:hover{ color:#000; border-color: rgba(0,0,0,.45); }
+
+  .btn{
+    border:none;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: var(--btn);
+    color: #fff;
+    cursor:pointer;
+    font-weight: 700;
+    letter-spacing:.2px;
+    box-shadow: 0 14px 30px rgba(0,0,0,.14);
+    transition:.2s;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+  }
+  .btn:hover{ background: var(--btn2); transform: translateY(-1px); }
+
+  .ghost{
+    border: 1px solid rgba(0,0,0,.12);
+    background: #fff;
+    color: rgba(0,0,0,.80);
+    padding: 12px 16px;
+    border-radius: 12px;
+    cursor:pointer;
+    font-weight:700;
+    transition:.2s;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+  }
+  .ghost:hover{
+    transform: translateY(-1px);
+    border-color: rgba(0,0,0,.18);
+    color:#000;
+    background: rgba(0,0,0,.02);
+  }
+
+  .actions{ display:grid; gap: 10px; margin-top: 6px; }
+
+  .hint{
+    margin-top: 12px;
+    color: var(--muted2);
+    font-size: 13px;
+  }
+  .hint a{
+    color: rgba(0,0,0,.85);
+    text-decoration:none;
+    border-bottom: 1px solid rgba(0,0,0,.20);
+  }
+  .hint a:hover{ color:#000; border-color: rgba(0,0,0,.45); }
+
+  /* ====== RESPONSIVE ====== */
+  @media (max-width: 980px){
+    .auth{ grid-template-columns: 1fr; }
+    .heroSide{ min-height: 260px; }
+    .navlinks{ display:none; }
+  }
+</style>
+</head>
+
+<body>
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="/">
+        <div class="logo"><i class="fa-solid fa-leaf"></i></div>
+        <span>Coffee</span>
+      </a>
+
+      <nav class="navlinks">
+        <a href="/#home">Home</a>
+        <a href="/#shop">Shop</a>
+        <a href="/#menu">Menu</a>
+        <a href="/#blog">Blog</a>
+        <a href="/#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="wrap">
+      <section class="auth">
+        <div class="panel heroSide">
+          <span class="kicker"><i class="fa-solid fa-mug-hot"></i> Welcome Back</span>
+          <h2>Login & get your<br/>fresh brew fast.</h2>
+          <p>Access your account, view orders, and continue shopping with the same Koffee experience.</p>
+        </div>
+
+        <div class="panel formSide">
+          <span class="kicker"><i class="fa-regular fa-user"></i> Account</span>
+          <div class="title">Login</div>
+          <div class="sub">Enter your details to continue.</div>
+
+          <form method="POST" action="/Postlogin">
+            <div>
+              <label>Email</label>
+              <div class="field">
+                <i class="fa-regular fa-envelope"></i>
+                <input type="email" required placeholder="you@example.com" name="loginEmail" />
+              </div>
+            </div>
+
+            <div>
+              <label>Password</label>
+              <div class="field">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" required placeholder="••••••••" name="loginPassword"/>
+              </div>
+            </div>
+
+            <div class="row">
+              <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+                <input type="checkbox" style="accent-color: var(--btn);" />
+                Remember me
+              </label>
+              <a href="#">Forgot password?</a>
+            </div>
+
+            <div class="actions">
+              <button class="btn" type="submit"><i class="fa-solid fa-right-to-bracket"></i> Login</button>
+              <button class="ghost" type="button" onclick="location.href='/signup'">
+                <i class="fa-regular fa-pen-to-square"></i> Create account
+              </button>
+            </div>
+
+            <div class="hint">By continuing, you agree to our <a href="#">Terms</a> & <a href="#">Privacy</a>.</div>
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

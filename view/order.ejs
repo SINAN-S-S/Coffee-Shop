@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Koffee • Order</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+
+  :root{
+    /* ===== WHITE THEME TOKENS ===== */
+    --text:#161616;
+    --muted: rgba(0,0,0,.72);
+    --muted2: rgba(0,0,0,.55);
+
+    --line: rgba(0,0,0,.12);
+    --line2: rgba(0,0,0,.08);
+
+    --btn:#8b4a20;
+    --btn2:#6f3514;
+
+    --soft: 0 12px 26px rgba(0,0,0,.10);
+    --shadow: 0 18px 45px rgba(0,0,0,.12);
+
+    --serif:"Playfair Display",serif;
+    --sans:"Inter",system-ui,Arial;
+    --r:16px;
+  }
+
+  body{
+    font-family: var(--sans);
+    color: var(--text);
+    background:
+      radial-gradient(1200px 800px at 15% 10%, rgba(139,74,32,.10), transparent 55%),
+      radial-gradient(900px 700px at 80% 30%, rgba(0,0,0,.03), transparent 55%),
+      #fff;
+    min-height:100vh;
+  }
+
+  /* ===== NAV ===== */
+  .nav{
+    position: fixed; inset: 0 0 auto 0; height: 76px;
+    display:flex; align-items:center; z-index:100;
+    background: rgba(255,255,255,.88);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .wrap{ width:min(1200px, 92%); margin:0 auto; }
+  .nav .wrap{ display:flex; align-items:center; justify-content:space-between; gap:18px; }
+
+  .brand{
+    display:flex; align-items:center; gap:10px;
+    font-family: var(--serif); font-weight:800; letter-spacing:.4px; font-size: 26px;
+    text-decoration:none; color: var(--text);
+  }
+  .brand .logo{
+    width:36px;height:36px;border-radius:50%;
+    border:1px solid var(--line);
+    display:grid;place-items:center;
+    background:#fff;
+  }
+  .brand .logo i{ color: var(--text); opacity:.9; }
+
+  main{ padding-top: 96px; padding-bottom: 60px; }
+
+  .kicker{
+    display:inline-flex; align-items:center; gap:8px;
+    padding: 7px 12px; border-radius: 999px;
+    border: 1px solid var(--line2);
+    background: rgba(0,0,0,.03);
+    color: var(--muted);
+    font-size: 12px; letter-spacing:.3px;
+  }
+  .title{
+    font-family: var(--serif);
+    font-size: clamp(30px, 4vw, 44px);
+    font-weight: 800;
+    margin-top: 10px;
+  }
+  .sub{
+    color: var(--muted2);
+    margin-top: 10px;
+    line-height: 1.7;
+    font-size: 14.5px;
+    max-width: 780px;
+  }
+
+  .layout{
+    display:grid;
+    grid-template-columns: 1fr .65fr;
+    gap: 18px;
+    align-items:start;
+    margin-top: 18px;
+  }
+
+  .card{
+    border-radius: var(--r);
+    border: 1px solid rgba(0,0,0,.08);
+    background: #fff;
+    box-shadow: var(--soft);
+    overflow:hidden;
+  }
+
+  .block{ padding: 16px; }
+  .block h3{
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+
+  .grid2{ display:grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+  label{ font-size: 13px; color: rgba(0,0,0,.75); }
+
+  .field{
+    border: 1px solid rgba(0,0,0,.12);
+    background: rgba(0,0,0,.03);
+    border-radius: 12px;
+    padding: 12px 12px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-top: 6px;
+    transition: .2s;
+  }
+  .field:focus-within{
+    border-color: rgba(139,74,32,.45);
+    box-shadow: 0 0 0 4px rgba(139,74,32,.12);
+    background:#fff;
+  }
+  .field i{ color: rgba(0,0,0,.45); }
+
+  .field input, .field select{
+    width:100%;
+    border:none;
+    outline:none;
+    background: transparent;
+    color: var(--text);
+    font-size: 14px;
+  }
+
+  /* select arrow + better look */
+  .field select{ appearance:none; -webkit-appearance:none; -moz-appearance:none; }
+  .field select option{ color:#111; }
+
+  .sum{ padding: 16px; }
+  .sumrow{
+    display:flex; justify-content:space-between; align-items:center;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(0,0,0,.08);
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .sumrow strong{ color: rgba(0,0,0,.90); }
+
+  .btn{
+    width:100%;
+    border:none;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: var(--btn);
+    color: #fff;
+    cursor:pointer;
+    font-weight: 900;
+    letter-spacing:.2px;
+    box-shadow: 0 14px 30px rgba(0,0,0,.14);
+    transition:.2s;
+    margin-top: 12px;
+    display:flex; align-items:center; justify-content:center; gap:10px;
+  }
+  .btn:hover{ background: var(--btn2); transform: translateY(-1px); }
+
+  .ghost{
+    width:100%;
+    margin-top: 10px;
+    border: 1px solid rgba(0,0,0,.12);
+    background: rgba(0,0,0,.03);
+    color: rgba(0,0,0,.85);
+    padding: 12px 16px;
+    border-radius: 12px;
+    cursor:pointer;
+    font-weight: 900;
+    transition:.2s;
+  }
+  .ghost:hover{
+    transform: translateY(-1px);
+    border-color: rgba(0,0,0,.20);
+    background: rgba(139,74,32,.08);
+    color:#000;
+  }
+
+  /* your inline ghost in navbar also becomes white-friendly */
+  .nav .ghost{
+    width:auto !important;
+    margin-top: 0 !important;
+    padding: 10px 14px !important;
+    font-weight: 800 !important;
+  }
+
+  /* info paragraph */
+  .sum p{ color: var(--muted2) !important; }
+
+  @media (max-width: 980px){
+    .layout{ grid-template-columns: 1fr; }
+    .grid2{ grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="/">
+        <div class="logo"><i class="fa-solid fa-leaf"></i></div>
+        <span>Coffee</span>
+      </a>
+      <div style="display:flex; gap:10px;">
+        <button class="ghost" style="width:auto" onclick="location.href='/cart'"><i class="fa-solid fa-cart-shopping"></i> Cart</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <span class="kicker"><i class="fa-solid fa-credit-card"></i> Checkout</span>
+      <div class="title">Place Your Order</div>
+      <div class="sub">Fill delivery details and select payment method.</div>
+
+      <section class="layout">
+        <div class="card">
+          <div class="block">
+            <h3>Delivery Details</h3>
+
+            <div class="grid2">
+              <div>
+                <label>Full Name</label>
+                <div class="field"><i class="fa-regular fa-user"></i><input placeholder="Your name" required></div>
+              </div>
+              <div>
+                <label>Phone</label>
+                <div class="field"><i class="fa-solid fa-phone"></i><input placeholder="+91 XXXXX XXXXX" required></div>
+              </div>
+            </div>
+
+            <div class="grid2" style="margin-top:12px;">
+              <div>
+                <label>City</label>
+                <div class="field"><i class="fa-solid fa-city"></i><input placeholder="Calicut" required></div>
+              </div>
+              <div>
+                <label>PIN Code</label>
+                <div class="field"><i class="fa-solid fa-location-dot"></i><input placeholder="673xxx" required></div>
+              </div>
+            </div>
+
+            <div style="margin-top:12px;">
+              <label>Address</label>
+              <div class="field"><i class="fa-regular fa-map"></i><input placeholder="House, street, area..." required></div>
+            </div>
+          </div>
+
+          <div class="block" style="border-top:1px solid rgba(255,255,255,.08)">
+            <h3>Payment</h3>
+            <div>
+              <label>Method</label>
+              <div class="field">
+                <i class="fa-solid fa-wallet"></i>
+                <select>
+                  <option>Cash on Delivery</option>
+                  <option>UPI</option>
+                  <option>Card</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="card">
+          <div class="sum">
+            <div class="sumrow"><span>Items</span><strong>₹348</strong></div>
+            <div class="sumrow"><span>Delivery</span><strong>₹30</strong></div>
+            <div class="sumrow"><span>Discount</span><strong>₹0</strong></div>
+            <div class="sumrow" style="border-bottom:none;"><span>Total</span><strong>₹378</strong></div>
+
+            <button class="btn" onclick="alert('Order placed ✅')"><i class="fa-solid fa-check"></i> Place Order</button>
+            <button class="ghost" onclick="location.href='/customize'"><i class="fa-solid fa-sliders"></i> Customize Items</button>
+
+            <p style="margin-top:12px;color:var(--muted2);font-size:13px;line-height:1.6;">
+              In Express/MongoDB: create an Order document and clear the cart after success.
+            </p>
+          </div>
+        </aside>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
